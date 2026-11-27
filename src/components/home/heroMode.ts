@@ -2,20 +2,27 @@ import { useSyncExternalStore } from "react";
 
 export type HeroMode = "day" | "night";
 
-// Turno día: 11 a 17 h. Antes de las 7 y desde las 17 se muestra la barbacoa de noche.
-function getModeForCurrentHour(): HeroMode {
-  const hour = Number(
-    new Intl.DateTimeFormat("es-UY", {
-      hour: "numeric",
-      hourCycle: "h23",
-      timeZone: "America/Montevideo",
-    }).format(new Date()),
-  );
+const montevideoHour = new Intl.DateTimeFormat("es-UY", {
+  hour: "numeric",
+  hourCycle: "h23",
+  timeZone: "America/Montevideo",
+});
 
-  return hour >= 7 && hour < 17 ? "day" : "night";
+function getStorageKey() {
+  const hour = Number(montevideoHour.format(new Date()));
+  const period = hour >= 7 && hour < 17 ? "daytime" : "nighttime";
+  return `calypso:hero-mode:${period}`;
 }
 
-let currentMode: HeroMode = getModeForCurrentHour();
+function readHeroMode(): HeroMode {
+  try {
+    return window.localStorage.getItem(getStorageKey()) === "night" ? "night" : "day";
+  } catch {
+    return "day";
+  }
+}
+
+let currentMode = readHeroMode();
 const listeners = new Set<() => void>();
 
 function subscribe(listener: () => void) {
@@ -24,6 +31,12 @@ function subscribe(listener: () => void) {
 }
 
 export function setHeroMode(mode: HeroMode) {
+  try {
+    window.localStorage.setItem(getStorageKey(), mode);
+  } catch {
+    // La selección sigue funcionando durante la visita sin almacenamiento local.
+  }
+
   if (mode === currentMode) return;
   currentMode = mode;
   listeners.forEach((listener) => listener());

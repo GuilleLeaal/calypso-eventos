@@ -69,6 +69,20 @@ body {
   pointer-events: none;
 }
 
+#inicio .public-page-title {
+  --title-accent-color: theme('colors.calypso.600');
+  --title-accent-bottom: -0.14em;
+}
+
+#inicio[data-hero-mode="night"] .public-page-title {
+  --title-accent-color: theme('colors.calypso.400');
+}
+
+#inicio .public-page-title::before,
+#inicio .public-page-title::after {
+  transition: background-color 700ms;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .public-page-title {
     --title-reveal: 660ms cubic-bezier(0.6, 0, 0.25, 1) 130ms;
@@ -106,6 +120,13 @@ body {
 
   .public-page-companion {
     animation-delay: 380ms;
+  }
+
+  /* La secuencia de Inicio arranca cuando el logo libera la página. */
+  .public-intro-content[inert] #inicio :is(.public-page-title__text, .public-page-lead, .public-page-companion),
+  .public-intro-content[inert] #inicio .public-page-title::before,
+  .public-intro-content[inert] #inicio .public-page-title::after {
+    animation-play-state: paused;
   }
 
   @keyframes public-title-reveal {

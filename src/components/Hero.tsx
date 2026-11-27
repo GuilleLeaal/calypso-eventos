@@ -61,6 +61,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
+      data-hero-mode={mode}
       className={[
         "relative min-h-[100svh] pt-16 transition-colors duration-700 lg:pt-[72px]",
         isNight ? "bg-night text-paper" : "bg-paper text-ink",
@@ -77,28 +78,29 @@ export default function Hero() {
             >
               Salón de eventos en El Pinar
             </span>{" "}
-            <span className="mt-4 block font-titular text-[clamp(2.7rem,8vw,3.75rem)] lg:text-[clamp(3.1rem,6.3vw,5.7rem)] font-normal leading-[0.94] tracking-[-0.015em]">
-              Festejá de{" "}
-              <span
-                className={[
-                  "transition-colors duration-700",
-                  isNight ? "text-paper/65" : "text-calypso-600 underline decoration-calypso decoration-2 underline-offset-[0.14em]",
-                ].join(" ")}
-              >
-                día
-              </span>{" "}
-              <br />o de{" "}
-              <span
-                className={[
-                  "transition-colors duration-700",
-                  isNight
-                    ? "text-bulb underline decoration-2 underline-offset-[0.14em]"
-                    : "text-ink/65",
-                ].join(" ")}
-              >
-                noche
+            <span className="public-page-title mt-4 block font-titular text-[clamp(2.7rem,8vw,3.75rem)] lg:text-[clamp(3.1rem,6.3vw,5.7rem)] font-normal leading-[0.94] tracking-[-0.015em]">
+              <span className="public-page-title__text">
+                Festejá de{" "}
+                <span
+                  className={[
+                    "transition-colors duration-700",
+                    isNight ? "text-paper/65" : "text-calypso-600 underline decoration-calypso decoration-2 underline-offset-[0.14em]",
+                  ].join(" ")}
+                >
+                  día
+                </span>{" "}
+                <br />o de{" "}
+                <span
+                  className={[
+                    "transition-colors duration-700",
+                    isNight
+                      ? "text-bulb underline decoration-2 underline-offset-[0.14em]"
+                      : "text-ink/65",
+                  ].join(" ")}
+                >
+                  noche
+                </span>.
               </span>
-              .
             </span>
           </h1>
           <div className="mt-6">
@@ -145,7 +147,7 @@ export default function Hero() {
             <p
               aria-live="polite"
               className={[
-                "mt-3 font-texto text-[15px] transition-colors duration-700",
+                "public-page-lead mt-3 font-texto text-[15px] transition-colors duration-700",
                 isNight ? "text-paper/70" : "text-ink-mute",
               ].join(" ")}
             >
@@ -153,7 +155,7 @@ export default function Hero() {
             </p>
           </div>
         </div>
-        <div className="relative aspect-[16/9] max-h-[38svh] w-full overflow-hidden sm:aspect-[2/1] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:aspect-auto lg:h-full lg:max-h-none">
+        <div className="public-page-companion relative aspect-[16/9] max-h-[38svh] w-full overflow-hidden sm:aspect-[2/1] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:aspect-auto lg:h-full lg:max-h-none">
           {(Object.keys(PHOTOS) as HeroMode[]).map((photoMode) => {
             const photo = PHOTOS[photoMode];
             const active = photoMode === mode;
@@ -189,7 +191,7 @@ export default function Hero() {
           <div>
             <p
               className={[
-                "max-w-[34rem] font-texto text-base leading-relaxed transition-colors duration-700 sm:text-lg",
+                "public-page-lead max-w-[34rem] font-texto text-base leading-relaxed transition-colors duration-700 sm:text-lg",
                 isNight ? "text-paper/80" : "text-ink-soft",
               ].join(" ")}
             >
