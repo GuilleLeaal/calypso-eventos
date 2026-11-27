@@ -11,7 +11,7 @@ function deferred() {
   return { promise, resolve };
 }
 
-function intro({ ready = true } = {}) {
+function intro({ ready = true, pathname = "/", reducedMotion = false } = {}) {
   let visible;
   let effect;
   let now = 0;
@@ -31,7 +31,7 @@ function intro({ ready = true } = {}) {
     useLayoutEffect(callback) { effect = callback; },
   };
   const window = {
-    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    matchMedia: () => ({ matches: reducedMotion, addEventListener() {}, removeEventListener() {} }),
     setTimeout(callback, delay) { const id = ++nextTimer; timers.set(id, { at: now + delay, callback }); return id; },
     clearTimeout(id) { timers.delete(id); },
     addEventListener(type, callback) {
@@ -62,7 +62,7 @@ function intro({ ready = true } = {}) {
   const module = { exports: {} };
   const localRequire = (name) => {
     if (name === "react") return react;
-    if (name === "react-router-dom") return { useLocation: () => ({ pathname: "/" }) };
+    if (name === "react-router-dom") return { useLocation: () => ({ pathname }) };
     if (name.endsWith(".png") || name.endsWith(".css")) return {};
     return require(name);
   };
@@ -104,6 +104,20 @@ function intro({ ready = true } = {}) {
     cleanup() { cleanup(); },
   };
 }
+
+test("the full-screen intro only runs on the home page", () => {
+  const home = intro();
+  assert.equal(home.visible, true);
+  home.cleanup();
+
+  for (const pathname of ["/contacto", "/nuestra-historia", "/privacidad", "/dejar-resena", "/admin-calypso"]) {
+    assert.equal(intro({ pathname }).visible, false, pathname);
+  }
+});
+
+test("the home page skips the full-screen intro when reduced motion is enabled", () => {
+  assert.equal(intro({ reducedMotion: true }).visible, false);
+});
 
 test("an initial viewport resize does not skip the intro while resources load", async () => {
   const page = intro({ ready: false });

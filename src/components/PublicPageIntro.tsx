@@ -14,15 +14,18 @@ const PINES = [
 
 export default function PublicPageIntro({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  const isHome = pathname === "/";
   const clipId = useId();
   const [visible, setVisible] = useState(() =>
-    !pathname.startsWith("/admin-calypso") &&
+    isHome &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const contentRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<SVGSVGElement>(null);
   const logoImageRef = useRef<HTMLImageElement>(null);
+
+  if (visible && !isHome) setVisible(false);
 
   useLayoutEffect(() => {
     if (!visible) return;
@@ -170,7 +173,7 @@ export default function PublicPageIntro({ children }: { children: ReactNode }) {
       window.removeEventListener("touchmove", preventScroll);
       window.removeEventListener("keydown", preventScrollKeys);
     };
-  }, [visible, pathname]);
+  }, [visible]);
 
   return (
     <>

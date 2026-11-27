@@ -175,12 +175,13 @@ export default function NuestraHistoria() {
               Nuestra historia
             </div>
 
-            <h1 className="mt-5 font-titular font-normal text-5xl leading-[0.96] tracking-tight text-ink md:text-7xl">
-              Una historia construida con tiempo
-              <span className="text-calypso">.</span>
+            <h1 className="public-page-title mt-5 font-titular text-5xl font-normal leading-[0.96] tracking-tight text-ink md:text-7xl">
+              <span className="public-page-title__text">
+                Una historia construida con tiempo<span className="text-calypso">.</span>
+              </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+            <p className="public-page-lead mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
               Hay lugares que se construyen con materiales. Y hay otros que se
               construyen con tiempo, paciencia y sueños.{" "}
               <b>Calypso pertenece a estos últimos.</b>
@@ -193,7 +194,7 @@ export default function NuestraHistoria() {
             alt="Primeros años del terreno en El Pinar"
             label="El comienzo"
             title="El Pinar Norte"
-            className="min-h-[420px]"
+            className="public-page-companion min-h-[420px]"
           />
         </div>
 

@@ -5,7 +5,6 @@ import {
   useEffect,
   useState,
 } from "react";
-import { motion, circOut } from "framer-motion";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -282,39 +281,27 @@ ${form.message.trim()}`,
         <div className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <div className="min-w-0 space-y-8 lg:space-y-10">
             {/* Header */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.6, ease: circOut }}
-              className="max-w-3xl border-l-2 border-calypso pl-6 sm:pl-8"
-            >
+            <div className="max-w-3xl border-l-2 border-calypso pl-6 sm:pl-8">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-calypso-700">
                 <Mail size={15} />
                 Contacto
               </div>
 
-              <h1 className="mt-5 font-titular text-[clamp(2.75rem,4.5vw,4.25rem)] font-normal leading-[1.05] tracking-[-0.025em] text-ink">
-                Hablemos de{" "}
-                <span className="inline-block text-calypso-700">
-                  tu evento
+              <h1 className="public-page-title mt-5 font-titular text-[clamp(2.75rem,4.5vw,4.25rem)] font-normal leading-[1.05] tracking-[-0.025em] text-ink">
+                <span className="public-page-title__text">
+                  Hablemos de{" "}
+                  <span className="inline-block text-calypso-700">tu evento</span>
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft md:text-lg">
+              <p className="public-page-lead mt-6 max-w-xl text-base leading-relaxed text-ink-soft md:text-lg">
                 Contanos qué tenés en mente y te respondemos por WhatsApp para
                 coordinar disponibilidad, visita y detalles del salón.
               </p>
-            </motion.div>
+            </div>
 
             {/* Contacto simple */}
-            <motion.aside
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.6, ease: circOut }}
-              className="relative overflow-hidden rounded-sm border border-night-line bg-night p-7 text-paper sm:p-8"
-            >
+            <aside className="public-page-companion relative overflow-hidden rounded-sm border border-night-line bg-night p-7 text-paper sm:p-8">
               <div className="pointer-events-none absolute inset-0">
                 <div className="absolute right-[-90px] top-[-90px] h-64 w-64 rounded-full bg-calypso/10 blur-3xl" />
                 <div className="absolute left-[-100px] bottom-[-120px] h-64 w-64 rounded-full bg-bulb/5 blur-3xl" />
@@ -365,19 +352,15 @@ ${form.message.trim()}`,
                   />
                 </a>
               </div>
-            </motion.aside>
+            </aside>
           </div>
 
           {/* Formulario */}
-          <motion.form
+          <form
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.06, ease: circOut }}
             className="min-w-0 border-t border-ink/20 pt-7 lg:pt-8"
           >
-            <div className="flex flex-col gap-3 border-b border-ink/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="public-page-companion flex flex-col gap-3 border-b border-ink/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2 className="font-titular text-3xl font-normal text-ink sm:text-4xl">
                   Enviá tu consulta
@@ -523,7 +506,7 @@ ${form.message.trim()}`,
               </a>
               .
             </p>
-          </motion.form>
+          </form>
         </div>
       </div>
     </main>
