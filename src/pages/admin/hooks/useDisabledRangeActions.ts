@@ -1,9 +1,9 @@
 import { useRef, useState, type Dispatch, type FormEvent, type SetStateAction } from "react";
 import { supabase } from "../../../lib/supabase";
-import { formatDateForDisplay } from "../../../lib/reservations";
+import { formatDateForDisplay, getTodayInputValue } from "../../../lib/reservations";
 import { statusLabels } from "../constants";
 import type { DisabledReservationDateRange, ManualReservationFormValues, Reservation } from "../types";
-import { getMinDisabledDate, getMinReservationDate } from "../utils/dateHelpers";
+import { getMinDisabledDate } from "../utils/dateHelpers";
 import { formatReservationTimeRange } from "../utils/timeHelpers";
 
 import {
@@ -155,7 +155,7 @@ export function useDisabledRangeActions({
       setManualForm((prev) => ({
         ...prev,
         event_date: prev.event_date >= values.start_date && prev.event_date <= values.end_date
-          ? getMinReservationDate()
+          ? getTodayInputValue()
           : prev.event_date,
       }));
       try {

@@ -22,7 +22,6 @@ export function ReservationCalendar({
   monthReservations,
   disabledRanges,
   loading,
-  minDate,
   onMonthChange,
   onSelectDate,
 }: {
@@ -32,7 +31,6 @@ export function ReservationCalendar({
   monthReservations: Reservation[];
   disabledRanges: DisabledReservationDateRange[];
   loading: boolean;
-  minDate: string;
   onMonthChange: (date: Date) => void;
   onSelectDate: (dateValue: string) => void;
 }) {
@@ -46,10 +44,6 @@ export function ReservationCalendar({
     );
 
   const getDateTooltip = (dateValue: string) => {
-    if (dateValue < minDate) {
-      return "No disponible";
-    }
-
     const disabledRange = getDisabledRangeForDate(dateValue, disabledRanges);
 
     if (disabledRange) {
@@ -82,7 +76,6 @@ export function ReservationCalendar({
     const slots = getSlotsForDate(dateValue);
     const available = getAvailableSlots(dateValue, dateBlocks);
 
-    if (dateValue < minDate) return "disabled";
     if (isDateInDisabledRange(dateValue, disabledRanges)) return "closed";
     if (dateBlocks.length === 0) return "available";
     if (available.length === 0) return "full";
@@ -158,14 +151,12 @@ export function ReservationCalendar({
           const selected =
             selectedDate === dateValue && availability !== "closed";
           const outsideMonth = date.getMonth() !== month;
-          const disabled =
-            availability === "disabled" || availability === "closed";
 
           return (
             <button
               key={dateValue}
               type="button"
-              disabled={disabled}
+              disabled={isClosed}
               title={tooltip}
               onClick={() => onSelectDate(dateValue)}
               className={[
@@ -179,9 +170,7 @@ export function ReservationCalendar({
                       ? "border-red-300 bg-red-100 text-red-700 hover:bg-red-50"
                       : availability === "partial"
                         ? "border-[#d89b38] bg-[#f4c76f]/45 text-[#6f4311] hover:bg-[#f4c76f]/60"
-                        : availability === "disabled"
-                          ? "cursor-not-allowed border-stone-300 bg-stone-200 text-stone-500"
-                          : "border-[#d1af7e] bg-[#fff0d2] text-[#1C1915] hover:border-calypso-700/55 hover:bg-[#fff7eb]",
+                        : "border-[#d1af7e] bg-[#fff0d2] text-[#1C1915] hover:border-calypso-700/55 hover:bg-[#fff7eb]",
               ].join(" ")}
             >
               <span>{date.getDate()}</span>
@@ -215,11 +204,6 @@ export function ReservationCalendar({
         <div className="inline-flex items-center gap-2">
           <span className="h-3 w-3 rounded-full bg-red-100 ring-1 ring-red-300" />
           Inhabilitada / completo
-        </div>
-
-        <div className="inline-flex items-center gap-2">
-          <span className="h-3 w-3 rounded-full bg-stone-200 ring-1 ring-stone-300" />
-          No disponible / fuera de rango
         </div>
       </div>
     </div>

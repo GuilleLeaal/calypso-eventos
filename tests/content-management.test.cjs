@@ -63,6 +63,7 @@ function database(responses) {
 }
 
 const { validateReview } = loadSource("src/lib/reviewValidation.ts");
+const { getTodayInputValue } = loadSource("src/lib/reservations.ts");
 const { validateDisabledRange } = loadSource("src/pages/admin/utils/disabledRangeValidation.ts");
 
 test("reviews validate optional/public names, required/admin names and length limits", () => {
@@ -142,8 +143,8 @@ function disabledHook(responses, confirmed = true, failRefresh = false) {
   const { useDisabledRangeActions } = loadSource("src/pages/admin/hooks/useDisabledRangeActions.ts", {
     react: state.react,
     "../../../lib/supabase": { supabase: db },
-    "../../../lib/reservations": { formatDateForDisplay: (value) => value },
-    "../utils/dateHelpers": { getMinDisabledDate: () => "2026-11-04", getMinReservationDate: () => "2026-11-14" },
+    "../../../lib/reservations": { formatDateForDisplay: (value) => value, getTodayInputValue },
+    "../utils/dateHelpers": { getMinDisabledDate: () => "2026-11-04" },
     "../utils/timeHelpers": { formatReservationTimeRange: (start, end) => start + "–" + end },
   }, { confirm: (message) => { confirmations.push(message); return confirmed; } });
   const props = {
@@ -161,6 +162,66 @@ function disabledHook(responses, confirmed = true, failRefresh = false) {
 const event = { preventDefault() {} };
 const existing = { id: "range-1", start_date: "2026-11-01", end_date: "2026-11-06", reason: "Original", created_at: "2026-11-01" };
 const reservation = { id: "booking", customer_name: "Cliente", event_date: "2026-11-05", start_time: "17:00", end_time: "20:00", status: "approved" };
+
+test("manual reservations accept today and past dates while rejecting missing or closed dates", async () => {
+  const state = hookState();
+  const calls = [];
+  const errors = [];
+  const today = getTodayInputValue();
+  const pastDate = "2025-01-15";
+  const closedDate = "2025-01-16";
+  const { useReservationActions } = loadSource("src/pages/admin/hooks/useReservationActions.ts", {
+    react: state.react,
+    "../../../lib/supabase": {
+      supabase: {
+        async rpc(name, args) {
+          calls.push([name, args.p_event_date]);
+          return { error: null };
+        },
+      },
+    },
+  });
+
+  for (const date of [today, pastDate, "", closedDate]) {
+    const actions = state.render(() => useReservationActions({
+      setGlobalError: (message) => errors.push(message),
+      disabledRanges: [{ start_date: closedDate, end_date: closedDate }],
+      manualForm: {
+        customer_name: "Cliente",
+        event_type: "Cumpleaños familiar",
+        phone: "099123456",
+        email: "",
+        children_count: "0",
+        adults_count: "10",
+        event_date: date,
+        start_time: "17:00",
+        end_time: "20:00",
+        notes: "",
+        deposit_paid: false,
+        discovery_source: "",
+        agreed_price: "",
+        deposit_amount: "",
+        waiters_count: "",
+        animators_count: "",
+      },
+      setManualForm() {},
+      setManualCalendarMonth() {},
+      async fetchReservations() {},
+      async fetchManualBlocks() {},
+      async fetchManualMonthBlocks() {},
+    }));
+    await actions.handleCreateManualReservation(event);
+  }
+
+  assert.deepEqual(calls, [
+    ["create_admin_reservation_v2", today],
+    ["create_admin_reservation_v2", pastDate],
+  ]);
+  assert.deepEqual(errors.filter(Boolean), [
+    "Seleccioná la fecha del evento.",
+    "Esta fecha está inhabilitada. Habilitala primero para crear una reserva.",
+  ]);
+});
 
 test("new disabled ranges preserve the reservation check and refresh all availability", async () => {
   const context = disabledHook([{ data: [], error: null }, { data: { id: "new" }, error: null }]);

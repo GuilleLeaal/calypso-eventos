@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../../../lib/supabase";
 import {
   getAvailableSlots,
+  getTodayInputValue,
   type ReservationBlock,
   type ReservationSlot,
 } from "../../../lib/reservations";
@@ -14,7 +15,6 @@ import type {
 } from "../types";
 import {
   createLocalDate,
-  getMinReservationDate,
   getMonthEnd,
   getMonthStart,
   isDateInDisabledRange,
@@ -45,7 +45,7 @@ export function useManualReservationCalendar({
     useState(false);
 
   const [manualCalendarMonth, setManualCalendarMonth] = useState(() =>
-    createLocalDate(getMinReservationDate()),
+    getMonthStart(createLocalDate(getTodayInputValue())),
   );
 
   const [manualForm, setManualForm] = useState<ManualReservationFormValues>({
@@ -55,7 +55,7 @@ export function useManualReservationCalendar({
     email: "",
     children_count: "",
     adults_count: "",
-    event_date: getMinReservationDate(),
+    event_date: getTodayInputValue(),
     start_time: "17:00",
     end_time: "20:00",
     notes: "",

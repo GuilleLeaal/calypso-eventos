@@ -7,7 +7,6 @@ import type {
   ManualReservationFormValues,
   Reservation,
 } from "../types";
-import { getMinReservationDate } from "../utils/dateHelpers";
 import { isOvernightTimeRange } from "../utils/timeHelpers";
 import { formatMoney, parseOptionalCurrency } from "../utils/exportHelpers";
 import { ReservationCalendar } from "./ReservationCalendar";
@@ -315,7 +314,7 @@ export function ManualReservationForm({
         <div className="mb-4 border-b border-[#E8DDC9] pb-3">
           <p className={sectionTitleClass}>Fecha y horario</p>
           <p className="mt-1 text-xs text-[#6E6558]">
-            Disponibilidad del salón y horario acordado. Reservas con al menos 10 días de anticipación.
+            Disponibilidad del salón y horario acordado.
           </p>
         </div>
 
@@ -326,7 +325,6 @@ export function ManualReservationForm({
           monthReservations={monthReservations}
           disabledRanges={disabledRanges}
           loading={loadingMonth}
-          minDate={getMinReservationDate()}
           onMonthChange={onCalendarMonthChange}
           onSelectDate={(dateValue) => {
             setForm((prev) => ({ ...prev, event_date: dateValue }));

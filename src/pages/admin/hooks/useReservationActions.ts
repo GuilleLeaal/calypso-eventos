@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import type { Dispatch, FormEvent, SetStateAction } from "react";
+import { getTodayInputValue } from "../../../lib/reservations";
 import { supabase } from "../../../lib/supabase";
 import type {
   DisabledReservationDateRange,
@@ -10,7 +11,7 @@ import type {
 } from "../types";
 import {
   createLocalDate,
-  getMinReservationDate,
+  getMonthStart,
   isDateInDisabledRange,
 } from "../utils/dateHelpers";
 import {
@@ -46,10 +47,6 @@ export function useReservationActions({
     id: string,
     values: ReservationUpdateValues,
   ) {
-    if (values.event_date && values.event_date < getMinReservationDate()) {
-      setGlobalError("Las reservas deben coordinarse con al menos 10 días de anticipación.");
-      return false;
-    }
     setActionLoadingId(id);
     setGlobalError("");
 
@@ -193,8 +190,8 @@ export function useReservationActions({
 
     setGlobalError("");
 
-    if (!manualForm.event_date || manualForm.event_date < getMinReservationDate()) {
-      setGlobalError("Las reservas deben coordinarse con al menos 10 días de anticipación.");
+    if (!manualForm.event_date) {
+      setGlobalError("Seleccioná la fecha del evento.");
       return;
     }
 
@@ -273,6 +270,7 @@ export function useReservationActions({
         return;
       }
 
+      const today = getTodayInputValue();
       setManualForm({
         customer_name: "",
         event_type: "",
@@ -280,7 +278,7 @@ export function useReservationActions({
         email: "",
         children_count: "",
         adults_count: "",
-        event_date: getMinReservationDate(),
+        event_date: today,
         start_time: "17:00",
         end_time: "20:00",
         notes: "",
@@ -292,7 +290,7 @@ export function useReservationActions({
         discovery_source: "",
       });
 
-      setManualCalendarMonth(createLocalDate(getMinReservationDate()));
+      setManualCalendarMonth(getMonthStart(createLocalDate(today)));
 
       await fetchReservations(true);
       await Promise.all([fetchManualBlocks(), fetchManualMonthBlocks()]);
