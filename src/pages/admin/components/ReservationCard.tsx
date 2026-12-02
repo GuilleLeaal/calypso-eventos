@@ -453,7 +453,7 @@ export function ReservationCard({
                 </div>
                 <div className="text-right text-[13px] leading-5 text-[#4B443B]">
                   <p>Cobrado: <b>{formatMoney(balance.paid)}</b></p>
-                  {balance.credit > 0 ? <p>A favor del cliente: {formatMoney(balance.credit)}</p> : balance.pending === 0 ? <p className="font-semibold text-[#056D66]">Saldado</p> : null}
+                  {balance.credit > 0 ? <p>Diferencia a favor {formatMoney(balance.credit)}</p> : balance.pending === 0 ? <p className="font-semibold text-[#056D66]">Saldado</p> : null}
                   {!reservation.deposit_paid && Number(reservation.deposit_amount ?? 0) > 0 && <p>Seña pendiente de pago</p>}
                 </div>
               </div>

@@ -13,11 +13,11 @@ const PINES = [
 ];
 
 export default function PublicPageIntro({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation();
-  const isHome = pathname === "/";
+  const { pathname, hash } = useLocation();
+  const isHomeTop = pathname === "/" && !hash;
   const clipId = useId();
   const [visible, setVisible] = useState(() =>
-    isHome &&
+    isHomeTop &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const contentRef = useRef<HTMLDivElement>(null);
@@ -25,7 +25,7 @@ export default function PublicPageIntro({ children }: { children: ReactNode }) {
   const logoRef = useRef<SVGSVGElement>(null);
   const logoImageRef = useRef<HTMLImageElement>(null);
 
-  if (visible && !isHome) setVisible(false);
+  if (visible && !isHomeTop) setVisible(false);
 
   useLayoutEffect(() => {
     if (!visible) return;

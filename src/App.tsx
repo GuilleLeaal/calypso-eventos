@@ -1,4 +1,5 @@
 // src/App.tsx
+import { useLayoutEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
@@ -18,6 +19,12 @@ import TerminosPage from "./pages/TerminosPage";
 import PublicPageIntro from "./components/PublicPageIntro";
 
 function Home() {
+  useLayoutEffect(() => {
+    // Al entrar desde otra página, la sección existe recién cuando se monta Inicio.
+    const sectionId = window.location.hash.slice(1);
+    if (sectionId) document.getElementById(sectionId)?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   return (
     <main>
       <Hero />

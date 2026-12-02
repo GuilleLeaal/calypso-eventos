@@ -11,7 +11,7 @@ function deferred() {
   return { promise, resolve };
 }
 
-function intro({ ready = true, pathname = "/", reducedMotion = false } = {}) {
+function intro({ ready = true, pathname = "/", hash = "", reducedMotion = false } = {}) {
   let visible;
   let effect;
   let now = 0;
@@ -62,7 +62,7 @@ function intro({ ready = true, pathname = "/", reducedMotion = false } = {}) {
   const module = { exports: {} };
   const localRequire = (name) => {
     if (name === "react") return react;
-    if (name === "react-router-dom") return { useLocation: () => ({ pathname }) };
+    if (name === "react-router-dom") return { useLocation: () => ({ pathname, hash }) };
     if (name.endsWith(".png") || name.endsWith(".css")) return {};
     return require(name);
   };
@@ -117,6 +117,12 @@ test("the full-screen intro only runs on the home page", () => {
 
 test("the home page skips the full-screen intro when reduced motion is enabled", () => {
   assert.equal(intro({ reducedMotion: true }).visible, false);
+});
+
+test("direct links to home sections skip the full-screen intro", () => {
+  for (const hash of ["#services", "#recorrido", "#sectors", "#location"]) {
+    assert.equal(intro({ hash }).visible, false, hash);
+  }
 });
 
 test("an initial viewport resize does not skip the intro while resources load", async () => {
