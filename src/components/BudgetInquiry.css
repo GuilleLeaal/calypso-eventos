@@ -1,0 +1,74 @@
+.budget-inquiry__surface {
+  filter: drop-shadow(0 18px 28px rgb(0 0 0 / 30%));
+}
+
+.budget-inquiry__flight {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .budget-inquiry[open] {
+    --budget-opening-duration: 720ms;
+    --budget-opening-easing: cubic-bezier(0.32, 0, 0.44, 1);
+  }
+
+  .budget-inquiry[open]::backdrop {
+    animation: budget-inquiry-backdrop 200ms ease-out both;
+  }
+
+  .budget-inquiry[open] .budget-inquiry__panel {
+    animation: budget-inquiry-reveal var(--budget-opening-duration) var(--budget-opening-easing);
+  }
+
+  .budget-inquiry[open] .budget-inquiry__flight {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    animation: budget-inquiry-plane-fade var(--budget-opening-duration) linear;
+  }
+
+  .budget-inquiry__plane {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    transform: translate(-50%, -50%);
+    animation: budget-inquiry-flight var(--budget-opening-duration) var(--budget-opening-easing);
+    filter: drop-shadow(0 2px 4px rgb(13 29 30 / 28%));
+  }
+
+  .budget-inquiry__plane::before {
+    content: "";
+    position: absolute;
+    top: 57%;
+    right: 83%;
+    width: 2.25rem;
+    height: 2px;
+    transform: rotate(-45deg);
+    transform-origin: right center;
+    background: linear-gradient(to right, transparent, currentColor);
+  }
+
+  @keyframes budget-inquiry-backdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes budget-inquiry-reveal {
+    /* El borde diagonal acompaña al avión de una esquina a la otra. */
+    from { clip-path: polygon(-100% 0, -60% 0, 0 100%, -100% 100%); }
+    to { clip-path: polygon(-100% 0, 100% 0, 160% 100%, -100% 100%); }
+  }
+
+  @keyframes budget-inquiry-flight {
+    from { top: 100%; left: 0; }
+    to { top: 0; left: 100%; }
+  }
+
+  @keyframes budget-inquiry-plane-fade {
+    0%, 100% { opacity: 0; }
+    10%, 88% { opacity: 1; }
+  }
+}
